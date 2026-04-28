@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="description" content="Aeterna Infrastructure Advisory — Independent senior-level advice on complex, high-stakes infrastructure programmes worldwide." />
+<title>Aeterna — Infrastructure Advisory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:      #1a2940;
+    --navy-2:    #243652;
+    --navy-deep: #0f1c30;
+    --gold:      #b8956a;
+    --gold-2:    #c9a981;
+    --paper:     #fafaf7;
+    --paper-2:   #f3f1ec;
+    --rule:      #e3ddd2;
+    --ink:       #22324a;
+    --ink-2:     #5a6478;
+    --muted:     #8a8f9a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 300;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  button { font-family: inherit; cursor: pointer; }
+
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .serif {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    letter-spacing: .005em;
+  }
+
+  .eyebrow {
+    display: block;
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    font-family: "Inter", sans-serif;
+  }
+  .eyebrow::after {
+    content: "";
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--gold);
+    margin-top: 10px;
+  }
+
+
+  /* ── Header ── */
+
+  header.site {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    transition: background .3s, box-shadow .3s;
+  }
+
+  header.site.scrolled {
+    background: rgba(250, 250, 247, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 1px 0 var(--rule);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand .mark {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+
+  .brand-text .name {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: .32em;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .brand-text .sub {
+    font-size: 9px;
+    letter-spacing: .28em;
+    color: var(--ink-2);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .navlinks {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .navlinks a {
+    font-size: 11.5px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--navy);
+    font-weight: 500;
+    transition: color .2s;
+  }
+
+  .navlinks a:hover { color: var(--gold); }
+
+  .btn-cta {
+    border: 1px solid var(--navy);
+    padding: 11px 18px;
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--navy);
+    font-weight: 500;
+    transition: background .2s, color .2s;
+    background: transparent;
+  }
+
+  .btn-cta:hover {
+    background: var(--navy);
+    color: var(--paper);
+  }
+
+
+  /* ── Hero ── */
+
+  .hero {
+    position: relative;
+    min-height: 680px;
+    padding-top: 110px;
+    padding-bottom: 64px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #eef2f6 0%, #e5ebf0 100%);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero-copy h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    color: var(--navy);
+    font-size: 54px;
+    line-height: 1.08;
+    letter-spacing: -.005em;
+    margin: 18px 0 28px;
+    max-width: 520px;
+  }
+
+  .hero-copy .lede {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    max-width: 430px;
+    margin: 0 0 40px;
+    font-weight: 400;
+  }
+
+  .btn-speak {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--navy);
+    color: var(--paper);
+    padding: 14px 22px;
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border: none;
+    transition: background .2s;
+  }
+
+  .btn-speak:hover { background: var(--navy-deep); }
+
+  .btn-speak svg { width: 14px; height: 10px; flex-shrink: 0; }
+
+  .hero-image {
+    height: 520px;
+    overflow: hidden;
+    background: #cfd6dd;
+  }
+
+  .hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+
+  /* ── Where we focus ── */
+
+  .focus {
+    padding: 96px 0 88px;
+    background: var(--paper);
+  }
+
+  .focus h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: 42px;
+    color: var(--navy);
+    margin: 18px 0 56px;
+    letter-spacing: -.005em;
+  }
+
+  .focus-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 48px;
+    border-top: 1px solid var(--rule);
+    padding-top: 44px;
+  }
+
+  .focus-card .icn {
+    width: 42px;
+    height: 42px;
+    color: var(--navy);
+    stroke: var(--navy);
+    fill: none;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    margin-bottom: 24px;
+  }
+
+  .focus-card h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: 21px;
+    color: var(--navy);
+    line-height: 1.25;
+    margin: 0 0 14px;
+  }
+
+  .focus-card p {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .explore {
+    display: flex;
+    justify-content: center;
+    margin-top: 64px;
+  }
+
+  .explore a {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--navy);
+    font-size: 11.5px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color .2s;
+  }
+
+  .explore a:hover { color: var(--gold); }
+  .explore a svg { width: 16px; height: 10px; }
+
+
+  /* ── Selected experience ── */
+
+  .experience {
+    background: var(--paper-2);
+    padding: 48px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .exp-head {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+
+  .exp-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .exp-row .item {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: 20px;
+    color: var(--navy);
+    padding: 0 18px;
+    position: relative;
+    flex: 1;
+    text-align: center;
+  }
+
+  .exp-row .item + .item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 18px;
+    background: var(--rule);
+  }
+
+
+  /* ── Perspective / layers ── */
+
+  .perspective {
+    padding: 96px 0;
+    background: var(--paper);
+  }
+
+  .pers-grid {
+    display: grid;
+    grid-template-columns: .85fr 1.6fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .pers-copy h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: 38px;
+    color: var(--navy);
+    line-height: 1.15;
+    margin: 18px 0 28px;
+  }
+
+  .pers-copy p {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin: 0 0 16px;
+    font-weight: 400;
+  }
+
+  .layers {
+    width: 100%;
+    overflow: hidden;
+    background: #cdd5dd;
+  }
+
+  .layers img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .pers-caption {
+    margin-top: 40px;
+    text-align: center;
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  .pers-caption .em {
+    position: relative;
+    display: inline-block;
+  }
+
+  .pers-caption .em::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+
+  /* ── Founding partners ── */
+
+  .partners {
+    padding: 96px 0 110px;
+    background: var(--paper-2);
+    border-top: 1px solid var(--rule);
+  }
+
+  .part-grid {
+    display: grid;
+    grid-template-columns: .9fr 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .part-intro h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: 34px;
+    color: var(--navy);
+    margin: 18px 0 22px;
+    line-height: 1.15;
+  }
+
+  .part-intro p {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin: 0 0 30px;
+    font-weight: 400;
+  }
+
+  .btn-read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--navy);
+    padding: 11px 16px;
+    font-size: 10.5px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--navy);
+    font-weight: 500;
+    background: transparent;
+    transition: background .2s, color .2s;
+  }
+
+  .btn-read-more:hover {
+    background: var(--navy);
+    color: var(--paper);
+  }
+
+  .btn-read-more svg { width: 14px; height: 10px; }
+
+  .partner-card {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .portrait {
+    width: 130px;
+    height: 160px;
+    background: #d8dde3;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .partner-info h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--navy);
+    margin: 0 0 6px;
+  }
+
+  .partner-info .uline {
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 0 14px;
+  }
+
+  .partner-info p {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    margin: 0 0 22px;
+    font-weight: 400;
+  }
+
+  .btn-bio {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--navy);
+    font-size: 10.5px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border: none;
+    background: none;
+    padding: 0;
+    transition: color .2s;
+  }
+
+  .btn-bio:hover { color: var(--gold); }
+  .btn-bio svg { width: 14px; height: 10px; }
+
+
+  /* ── Footer ── */
+
+  footer.site {
+    background: var(--navy-deep);
+    color: #cdd5e0;
+    padding: 72px 0 32px;
+  }
+
+  .ft-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 48px;
+  }
+
+  .ft-brand .ft-name {
+    color: #fff;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 22px;
+    letter-spacing: .32em;
+    margin-bottom: 6px;
+  }
+
+  .ft-brand .ft-sub {
+    font-size: 9.5px;
+    letter-spacing: .28em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .ft-brand p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #aab5c4;
+    max-width: 300px;
+    margin: 0;
+  }
+
+  .ft-col h4 {
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin: 0 0 18px;
+  }
+
+  .ft-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .ft-col li {
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: #aab5c4;
+  }
+
+  .ft-col li a { transition: color .2s; }
+  .ft-col li a:hover { color: #fff; }
+
+  .ft-bottom {
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #7c8898;
+    letter-spacing: .05em;
+  }
+
+
+  /* ── Responsive ── */
+
+  @media (max-width: 960px) {
+    .navlinks { display: none; }
+
+    .hero {
+      padding-top: 100px;
+      padding-bottom: 0;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .hero-copy h1 { font-size: 40px; }
+
+    .hero-image {
+      height: 340px;
+      margin: 0 -32px;
+    }
+
+    .focus-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .exp-row .item { flex: 1 1 40%; padding: 6px; }
+    .exp-row .item + .item::before { display: none; }
+
+    .pers-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .part-grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    .partner-card { grid-template-columns: 120px 1fr; }
+
+    .ft-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .ft-bottom {
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    .focus-grid { grid-template-columns: 1fr; }
+    .partner-card { grid-template-columns: 1fr; }
+    .portrait { width: 100%; height: 220px; }
+    .ft-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="site" role="banner">
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="Aeterna Infrastructure Advisory — home">
+      <svg class="mark" viewBox="0 0 40 44" fill="none" stroke="#b8956a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M13.5 13 L20 6 L26.5 13" />
+        <path d="M5 39 C 8 24, 14 16, 20 16 C 26 16, 32 24, 35 39" />
+      </svg>
+      <div class="brand-text">
+        <div class="name">AETERNA</div>
+        <div class="sub">Infrastructure Advisory</div>
+      </div>
+    </a>
+
+    <nav class="navlinks" aria-label="Primary navigation">
+      <a href="#about">About</a>
+      <a href="#focus">What we do</a>
+      <a href="#experience">Experience</a>
+      <a href="#insights">Insights</a>
+      <a href="#contact">Contact</a>
+      <button class="btn-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact us</button>
+    </nav>
+  </div>
+</header>
+
+
+<!-- ── HERO ── -->
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Aeterna</span>
+      <h1 id="hero-heading" class="serif">Strategic advice for complex, high-stakes infrastructure programmes.</h1>
+      <p class="lede">We advise governments, equity investors and operators on decisions where capital, risk and delivery complexity intersect.</p>
+      <button class="btn-speak" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        Speak to us
+        <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M0 5h14m-4-4 4 4-4 4"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="hero-image">
+      <img src="assets/hero-bridge.jpg" alt="Cable-stay bridge extending toward city skyline" loading="eager" />
+    </div>
+  </div>
+</section>
+
+
+<!-- ── WHERE WE FOCUS ── -->
+<section class="focus" id="focus" aria-labelledby="focus-heading">
+  <div class="wrap">
+    <span class="eyebrow">What we do</span>
+    <h2 id="focus-heading" class="serif">Where we focus</h2>
+
+    <div class="focus-grid">
+      <article class="focus-card">
+        <svg class="icn" viewBox="0 0 42 42" aria-hidden="true">
+          <path d="M6 36h30M9 36V20M15 36V20M21 36V20M27 36V20M33 36V20M5 18l16-10 16 10M5 18h32M9 14h24"/>
+        </svg>
+        <h3>Programme Strategy &amp; Set-Up</h3>
+        <p>We help clients establish major programmes on the right foundations — with the governance, commercial logic, and delivery architecture to succeed.</p>
+      </article>
+
+      <article class="focus-card">
+        <svg class="icn" viewBox="0 0 42 42" aria-hidden="true">
+          <path d="M11 6h16l8 8v22a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM27 6v8h8M15 20h12M15 26h12M15 32h8"/>
+        </svg>
+        <h3>Commercial &amp; Contract Strategy</h3>
+        <p>We advise on the commercial structures that determine whether programmes can actually be delivered within budget, risk appetite, and time.</p>
+      </article>
+
+      <article class="focus-card">
+        <svg class="icn" viewBox="0 0 42 42" aria-hidden="true">
+          <circle cx="21" cy="21" r="15"/>
+          <path d="M12 24l5-6 4 3 8-9M25 12h5v5"/>
+        </svg>
+        <h3>Delivery Confidence &amp; Recovery</h3>
+        <p>We support boards and executive teams when programmes are under pressure — diagnosing root causes and rebuilding trajectories to completion.</p>
+      </article>
+
+      <article class="focus-card">
+        <svg class="icn" viewBox="0 0 42 42" aria-hidden="true">
+          <circle cx="21" cy="21" r="15"/>
+          <path d="M6 21h30M21 6c5 4 7 10 7 15s-2 11-7 15c-5-4-7-10-7-15s2-11 7-15z"/>
+        </svg>
+        <h3>Sovereign &amp; Investor Advisory</h3>
+        <p>We advise decision-makers deploying capital into complex infrastructure environments where standard frameworks are insufficient.</p>
+      </article>
+    </div>
+
+    <div class="explore">
+      <a href="#focus">Explore what we do
+        <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M0 5h14m-4-4 4 4-4 4"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── SELECTED EXPERIENCE ── -->
+<section class="experience" id="experience" aria-label="Selected experience">
+  <div class="wrap">
+    <div class="exp-head">Selected Experience</div>
+    <div class="exp-row" role="list">
+      <div class="item" role="listitem">HS2</div>
+      <div class="item" role="listitem">The Olympics</div>
+      <div class="item" role="listitem">PIF</div>
+      <div class="item" role="listitem">ITER</div>
+      <div class="item" role="listitem">Nissan</div>
+      <div class="item" role="listitem">The FA</div>
+      <div class="item" role="listitem">TSMC</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── PERSPECTIVE ── -->
+<section class="perspective" id="insights" aria-labelledby="perspective-heading">
+  <div class="wrap">
+    <div class="pers-grid">
+      <div class="pers-copy">
+        <span class="eyebrow">Our perspective</span>
+        <h2 id="perspective-heading" class="serif">Where programmes actually fail</h2>
+        <p>Infrastructure success depends on more than engineering. Issues rarely surface until they are deeply embedded — in commercial structures, governance gaps, and misaligned incentives.</p>
+        <p>We help clients see the full picture — across every layer that matters, long before the consequences become visible.</p>
+      </div>
+
+      <div>
+        <div class="layers">
+          <img
+            src="assets/layers-diagram.jpg"
+            alt="Layered diagram showing the bridge above and the network of programme risk layers below the surface"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+
+    <p class="pers-caption">Aeterna operates across <span class="em">all layers</span> — before risk becomes visible.</p>
+  </div>
+</section>
+
+
+<!-- ── FOUNDING PARTNERS ── -->
+<section class="partners" id="about" aria-labelledby="partners-heading">
+  <div class="wrap">
+    <div class="part-grid">
+      <div class="part-intro">
+        <span class="eyebrow">About us</span>
+        <h2 id="partners-heading" class="serif">Founding Partners</h2>
+        <p>Aeterna Infrastructure Advisory was founded to provide independent, senior-level advice at the moments that matter most — when decisions are consequential and the stakes are highest.</p>
+        <button class="btn-read-more">
+          Read more about us
+          <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M0 5h14m-4-4 4 4-4 4"/>
+          </svg>
+        </button>
+      </div>
+
+      <article class="partner-card">
+        <div class="portrait">
+          <img src="assets/andrew-eagle.jpg" alt="Andrew Eagle, Founding Partner" loading="lazy" />
+        </div>
+        <div class="partner-info">
+          <h3>Andrew Eagle</h3>
+          <div class="uline" aria-hidden="true"></div>
+          <p>Senior infrastructure and programme advisory leader with over two decades of experience across the Asia-Pacific region.</p>
+          <button class="btn-bio">
+            View bio
+            <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M0 5h14m-4-4 4 4-4 4"/>
+            </svg>
+          </button>
+        </div>
+      </article>
+
+      <article class="partner-card">
+        <div class="portrait">
+          <img src="assets/jonathan-goring.jpg" alt="Jonathan Goring, Founding Partner" loading="lazy" />
+        </div>
+        <div class="partner-info">
+          <h3>Jonathan Goring</h3>
+          <div class="uline" aria-hidden="true"></div>
+          <p>Senior C-suite executive with extensive infrastructure experience leading complex projects in the most challenging environments.</p>
+          <button class="btn-bio">
+            View bio
+            <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M0 5h14m-4-4 4 4-4 4"/>
+            </svg>
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── FOOTER ── -->
+<footer class="site" id="contact" role="contentinfo">
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <div class="ft-name">AETERNA</div>
+        <div class="ft-sub">Infrastructure Advisory</div>
+        <p>Independent senior-level advice on complex, high-stakes infrastructure programmes worldwide.</p>
+      </div>
+
+      <div class="ft-col">
+        <h4>Practice</h4>
+        <ul>
+          <li><a href="#focus">Programme Strategy</a></li>
+          <li><a href="#focus">Commercial &amp; Contract</a></li>
+          <li><a href="#focus">Delivery &amp; Recovery</a></li>
+          <li><a href="#focus">Sovereign &amp; Investor</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h4>Firm</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#insights">Insights</a></li>
+          <li><a href="#about">Partners</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@aeterna.advisory">hello@aeterna.advisory</a></li>
+          <li><a href="tel:+442079460000">+44 (0)20 7946 0000</a></li>
+          <li>London · Singapore</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ft-bottom">
+      <div>© 2026 Aeterna Infrastructure Advisory Ltd.</div>
+      <div>Registered in England &amp; Wales</div>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // Sticky header: add .scrolled class once user scrolls past hero
+  const header = document.querySelector('header.site');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+</body>
+</html>
